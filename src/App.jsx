@@ -4,9 +4,12 @@ import { Home, CalendarDays, ClipboardList, Wallet, Package, ChevronLeft, Chevro
 
 // Conexión: localStorage (pantalla "Conectar Supabase") o, si existen, variables de entorno
 const LS_KEY = 'taller_supabase_cfg'
-const ENV_CFG = import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY
+const ENV_CFG = (import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY)
   ? { url: import.meta.env.VITE_SUPABASE_URL, key: import.meta.env.VITE_SUPABASE_ANON_KEY }
-  : null
+  : {
+      url: 'https://ghglahhwqrelernapfcr.supabase.co',
+      key: 'sb_publishable_DTdpAvjg_mWO5AEONOB-4g_XQiLQyyV'
+    };
 const readCfg = () => {
   try {
     const c = JSON.parse(localStorage.getItem(LS_KEY) || 'null')
